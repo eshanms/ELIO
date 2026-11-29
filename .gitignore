@@ -6,10 +6,11 @@ coverage/
 *.log
 .env*
 !.env.example
-data/
+/data/
 *.db
 *.db-*
 
 
 # Local SQLite database artifact
 res-ocean-eddies
+
