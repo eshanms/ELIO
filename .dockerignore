@@ -1,0 +1,15 @@
+node_modules
+dist
+data
+*.db
+*.db-*
+res-ocean-eddies
+.env*
+!.env.example
+.git
+.gitignore
+.github
+coverage
+npm-debug.log*
+.DS_Store
+bun.lock

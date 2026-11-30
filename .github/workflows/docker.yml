@@ -1,0 +1,46 @@
+name: Docker Build & Compose Validation
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  docker-validate-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Validate Docker Compose configuration
+        run: docker compose -f docker-compose.yml config --quiet
+
+      - name: Build ELIO Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: false
+          load: true
+          tags: elio:ci-check
+
+      - name: Smoke test container startup without API secrets
+        run: |
+          docker run -d --name elio-ci-smoke -p 3000:3000 elio:ci-check
+          trap 'docker logs elio-ci-smoke; docker rm -f elio-ci-smoke' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:3000/api/health; then
+              echo ""
+              echo "Health endpoint succeeded"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Container failed health check"
+          exit 1

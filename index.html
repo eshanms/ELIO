@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ELIO — Explore anything. Understand everything.</title>
+    <meta
+      name="description"
+      content="ELIO is a voice-first knowledge discovery and learning platform to explore articles, videos, podcasts, research, and news."
+    />
+    <meta property="og:title" content="ELIO — Explore anything. Understand everything." />
+    <meta
+      property="og:description"
+      content="A calm, voice-first knowledge discovery and learning companion."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FAF8F3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function() {
+        try {
+          var t = localStorage.getItem('elio-theme') || 'system';
+          var isDark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAF8F3] dark:bg-[#141916] text-[#242822] dark:text-[#F1F3EF] antialiased selection:bg-[#E5EEE7] selection:text-[#23483C] dark:selection:bg-[#26312A] dark:selection:text-[#A8C9B1] transition-colors duration-150">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
